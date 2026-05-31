@@ -1,0 +1,24 @@
+DBMS final ready project
+
+Build:
+  cmake -S . -B build
+  cmake --build build
+
+Local demo:
+  ./build/dbms scripts/demo_local.sql
+
+Server:
+  ./build/db_server 5432
+
+Client:
+  ./build/db_client 127.0.0.1 5432
+
+Recommended client commands:
+  REGISTER admin pass;
+  LOGIN admin pass;
+  CREATE DATABASE testdb;
+  SET_DEFAULT_RIGHTS testdb READ|WRITE|CREATE_TABLE|DROP_TABLE|DROP_DB;
+  USE testdb;
+  CREATE TABLE users (id INT INDEXED, name STRING DEFAULT "noname", age INT DEFAULT 18);
+  INSERT INTO users (id, name, age) VALUE (1, "Ann", 20), (2, "Bob", 25);
+  SELECT COUNT(*) AS total, SUM(age) AS age_sum, AVG(age) AS age_avg FROM users;

@@ -1,0 +1,10 @@
+REGISTER admin pass;
+LOGIN admin pass;
+CREATE DATABASE demo;
+SET_DEFAULT_RIGHTS demo READ|WRITE|CREATE_TABLE|DROP_TABLE|DROP_DB;
+USE demo;
+CREATE TABLE users (id INT INDEXED, name STRING NOT_NULL, age INT DEFAULT 18, city STRING DEFAULT "unknown");
+INSERT INTO users (id, name, age) VALUE (1, "Ann", 21), (2, "Bob", 17), (3, "Kate", 30);
+INSERT INTO users (id, name) VALUE (4, "Max");
+SELECT (id AS user_id, name AS username, age, city) FROM users WHERE age>=18 AND(name=="Ann" OR id==3 OR city=="unknown");
+SELECT COUNT(*) AS total, SUM(age) AS age_sum, AVG(age) AS age_avg FROM users WHERE age>=18;
